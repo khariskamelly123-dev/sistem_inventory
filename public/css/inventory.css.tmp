@@ -1,0 +1,79 @@
+/* Inventory global stylesheet
+   Theme: background #ffffff, text #000000, accent #ffb2c5
+*/
+:root{
+    --bg: #ffffff;
+    --text: #000000;
+    --accent: #ffb2c5;
+    --muted: #6b6b6b;
+    --border: #e6e6e6;
+    --radius: 8px;
+}
+
+html,body{
+    height:100%;
+    margin:0;
+    padding:0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Layout */
+header, main, footer{
+    max-width:1100px;
+    margin:16px auto;
+    padding:0 16px;
+}
+
+h1,h2,h3{ color:var(--text); }
+
+/* Cards and containers */
+.centered-container{ display:flex; align-items:center; justify-content:center; min-height:70vh; padding:20px; }
+.card{ background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:22px; max-width:520px; width:100%; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.card.card-wide{ max-width:980px; }
+.card h1{ margin:0 0 10px 0; font-size:1.25rem }
+
+.form-row{ margin-bottom:12px }
+.form-row label{ display:block; margin-bottom:6px; font-weight:600 }
+input, textarea, select{ width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); box-sizing:border-box }
+
+/* Toolbar */
+.toolbar{ display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px }
+.toolbar .left{ font-size:1.1rem; font-weight:700 }
+.toolbar .right{ display:flex; gap:8px; align-items:center }
+
+/* Buttons */
+.btn{ display:inline-block; padding:8px 12px; border-radius:var(--radius); text-decoration:none; color:var(--text); background:var(--accent); border:none; cursor:pointer }
+.btn.secondary{ background:transparent; border:1px solid var(--accent); color:var(--accent) }
+.btn.danger{ background:var(--accent); color:var(--text) }
+
+/* Links */
+a, a:visited{ color:var(--accent); text-decoration:none }
+
+/* Flash / alerts */
+.flash{ padding:10px 12px; border-radius:8px; margin-bottom:12px; background:var(--accent); color:var(--text); border:1px solid var(--accent) }
+
+/* Tables */
+table{ width:100%; border-collapse:collapse; background:var(--bg) }
+th, td{ padding:10px 12px; border:1px solid var(--border); text-align:left }
+thead th{ background:var(--accent); color:var(--text); }
+.product-table{ font-size:0.95rem }
+.product-table tbody tr{ background:var(--bg) }
+.actions{ display:flex; gap:8px; align-items:center }
+.muted{ color:var(--muted) }
+.muted-small{ color:var(--muted); font-size:0.9rem }
+
+/* Responsive tweaks */
+@media (max-width:800px){
+    .card.card-wide{ padding:16px }
+    .product-table th, .product-table td{ padding:8px }
+}
+
+/* Small utility */
+.text-right{ text-align:right }
+
+/* Ensure contrast for icons or inline svgs sometimes using currentColor */
+.icon-accent{ color:var(--accent) }
+
+/* End of inventory.css */
